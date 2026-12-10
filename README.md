@@ -1,1 +1,1 @@
-# Problem Solving Using GoLang
+# DSA Problem Solving Using GoLang
