@@ -7,7 +7,6 @@ type Graph struct {
     matrix   [][]int
 }
 
-// Create graph
 func NewGraph(vertices int) *Graph {
     matrix := make([][]int, vertices)
 
@@ -21,7 +20,6 @@ func NewGraph(vertices int) *Graph {
     }
 }
 
-// Add edge (Undirected Graph)
 func (g *Graph) AddEdge(src, dest int) {
     if src < 0 || dest < 0 ||
         src >= g.vertices || dest >= g.vertices {
@@ -32,7 +30,6 @@ func (g *Graph) AddEdge(src, dest int) {
     g.matrix[dest][src] = 1
 }
 
-// Remove edge
 func (g *Graph) RemoveEdge(src, dest int) {
     if src < 0 || dest < 0 ||
         src >= g.vertices || dest >= g.vertices {
@@ -43,7 +40,6 @@ func (g *Graph) RemoveEdge(src, dest int) {
     g.matrix[dest][src] = 0
 }
 
-// Display adjacency matrix
 func (g *Graph) Display() {
     fmt.Println("Adjacency Matrix:")
 
@@ -55,7 +51,6 @@ func (g *Graph) Display() {
     }
 }
 
-// Check whether edge exists
 func (g *Graph) HasEdge(src, dest int) bool {
     if src < 0 || dest < 0 ||
         src >= g.vertices || dest >= g.vertices {
@@ -66,25 +61,20 @@ func (g *Graph) HasEdge(src, dest int) bool {
 }
 
 func main() {
-    // Create graph with 4 vertices
     graph := NewGraph(4)
 
-    // Add edges
     graph.AddEdge(0, 1)
     graph.AddEdge(0, 2)
     graph.AddEdge(1, 2)
     graph.AddEdge(2, 3)
 
-    // Display graph
     graph.Display()
 
-    // Check edge
     fmt.Println(
         "Edge between 0 and 1:",
         graph.HasEdge(0, 1),
     )
 
-    // Remove edge
     graph.RemoveEdge(0, 1)
 
     fmt.Println("\nAfter removing edge 0-1:")
